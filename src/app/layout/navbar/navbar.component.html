@@ -1,0 +1,87 @@
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+  <div class="container-fluid">
+    <img src="paras-enterprises-logo.jpeg" alt="Paras Palace Logo" width="80" class="me-4" style="cursor: pointer;"
+      routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" />
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-2">
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" routerLink="/" routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" routerLink="/gallery" routerLinkActive="active-link">Gallery</a>
+        </li>
+
+        <li class="nav-item dropdown" routerLinkActive="active-dropdown" [routerLinkActiveOptions]="{ exact: false }">
+
+          <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Hotel Services
+          </a>
+
+          <ul class="dropdown-menu shadow-sm rounded-3">
+            <li>
+              <a class="dropdown-item" routerLink="/hotel/room-availability" routerLinkActive="active-link">Room
+                Availability</a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/hotel/room-packages" routerLinkActive="active-link">Room
+                Packages</a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/hotel/hotel-booking" routerLinkActive="active-link">Book a Room</a>
+            </li>
+          </ul>
+        </li>
+
+
+        <li class="nav-item dropdown"  routerLinkActive="active-dropdown" [routerLinkActiveOptions]="{ exact: false }">
+          <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            Banquet Services
+          </a>
+          <ul class="dropdown-menu shadow-sm rounded-3">
+            <li><a class="dropdown-item" routerLink="/banquet/booked-dates" routerLinkActive="active-link">Booked Dates</a></li>
+            <li><a class="dropdown-item" routerLink="/banquet/standard-packages" routerLinkActive="active-link">Standard
+                Packages</a></li>
+            <li><a class="dropdown-item" routerLink="/banquet/customised-packages" routerLinkActive="active-link">Custom
+                Packages</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item text-primary fw-bold" routerLink="/banquet/book-now" routerLinkActive="active-link">Book
+                the Banquet</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" routerLink="/about-us" routerLinkActive="active-link">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold" routerLink="/contact-us" routerLinkActive="active-link">Contact</a>
+        </li>
+      </ul>
+
+      <div class="d-flex gap-3 align-items-center">
+        <form class="d-flex" role="search">
+          <input class="form-control me-2 rounded-pill shadow-sm" type="search" placeholder="Search..."
+            aria-label="Search" />
+          <button class="btn btn-outline-success rounded-pill" type="submit">Search</button>
+        </form>
+
+        <a class="btn btn-primary px-4 py-2 rounded-3 shadow-sm fw-bold" routerLink="/hotel/hotel-booking">
+          Book Room
+        </a>
+        <a class="btn btn-outline-primary px-4 py-2 rounded-3 shadow-sm fw-bold" routerLink="/banquet/book-now">
+          Book Banquet
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

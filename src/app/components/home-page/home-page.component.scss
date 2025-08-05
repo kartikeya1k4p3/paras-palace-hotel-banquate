@@ -1,0 +1,19 @@
+.section-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 2rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 6px;
+    height: 90%;
+    background: linear-gradient(to bottom, #0d6efd, #6610f2);
+    border-radius: 5px;
+  }
+}

@@ -1,0 +1,51 @@
+.card {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 1.5rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+input.form-control,
+textarea.form-control {
+  border-radius: 0.75rem;
+  transition: box-shadow 0.3s ease;
+  padding: 0.75rem;
+
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  }
+}
+
+label.form-label {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+button {
+  border-radius: 0.75rem;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: none;
+
+  &:hover {
+    background: linear-gradient(135deg, #5311cb, #1455fc);
+  }
+}
+
+img.img-thumbnail {
+  max-width: 200px;
+  border-radius: 1rem;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}

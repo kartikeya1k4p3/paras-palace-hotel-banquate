@@ -1,0 +1,76 @@
+<div class="container-fluid p-5 bg-light">
+  <div class="row g-4 align-items-stretch">
+    
+    <!-- Map Section -->
+    <div class="col-md-6 map-section">
+      <div class="ratio ratio-4x3 rounded shadow-glow overflow-hidden">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.875445260698!2d82.9539456751662!3d25.274775077661086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e337b2d270385%3A0xd8524f923d56ae4a!2sParas%20Vatika%20(%20Marriage%2Fparty%20lawn)!5e0!3m2!1sen!2sin!4v1753375756954!5m2!1sen!2sin"
+          style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="col-md-6 form-section">
+      <div class="card border-0 shadow-glow h-100">
+        <div class="card-body bg-white rounded p-4">
+          <h3 class="mb-4 fw-bold text-success d-flex align-items-center">
+            <i class="bi bi-telephone-forward-fill me-2 text-danger fs-4"></i>
+            Get a Callback from Us
+          </h3>
+
+          <form [formGroup]="callBackForm" (ngSubmit)="onSubmit()" novalidate>
+            
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label fw-semibold">Full Name</label>
+              <input id="name" type="text" class="form-control" formControlName="name" placeholder="Please enter your name" />
+              <div class="text-danger mt-1" *ngIf="callBackForm.get('name')?.invalid && callBackForm.get('name')?.touched">
+                Name is required
+              </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="mb-3">
+              <label for="contactNo" class="form-label fw-semibold">
+                Contact Number <small class="text-muted">(WhatsApp preferred)</small>
+              </label>
+              <input id="contactNo" type="tel" class="form-control" formControlName="contactNo" placeholder="Please enter your contact number" />
+              <div class="text-danger mt-1" *ngIf="callBackForm.get('contactNo')?.invalid && callBackForm.get('contactNo')?.touched">
+                Please enter a valid 10-digit number
+              </div>
+            </div>
+
+            <!-- Event Date -->
+            <div class="mb-3">
+              <label for="eventDate" class="form-label fw-semibold">Select Your Event Date</label>
+              <input type="date" id="eventDate" class="form-control" formControlName="eventDate" [min]="minEventDate" />
+              <div class="text-danger mt-1" *ngIf="callBackForm.get('eventDate')?.touched && callBackForm.get('eventDate')?.hasError('required')">
+                Event date is required
+              </div>
+              <div class="text-danger mt-1" *ngIf="callBackForm.get('eventDate')?.touched && callBackForm.get('eventDate')?.hasError('notFutureDate')">
+                Event date must be after today
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-4">
+              <label for="address" class="form-label fw-semibold">Your Address</label>
+              <textarea id="address" rows="3" class="form-control" formControlName="address" placeholder="Enter your full address"></textarea>
+              <div class="text-danger mt-1" *ngIf="callBackForm.get('address')?.invalid && callBackForm.get('address')?.touched">
+                Address is required
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100 fw-semibold shadow">
+              <i class="bi bi-send-fill me-2"></i>Submit Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

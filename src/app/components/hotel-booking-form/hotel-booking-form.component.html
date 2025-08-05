@@ -1,0 +1,86 @@
+<div class="container py-5">
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <h2
+      class="fw-bold display-6 text-white rounded-4 py-3 px-4 d-inline-block shadow-lg animate__animated animate__fadeInDown"
+      style="background: linear-gradient(45deg, #6a11cb, #2575fc);"
+    >
+      🏨 Book Rooms - Paras Palace Hotel & Banquate
+    </h2>
+    <p class="text-muted mt-2 fs-5">Choose from our Deluxe, Super Deluxe, or Executive rooms</p>
+  </div>
+
+  <!-- Booking Card -->
+  <div class="card shadow-lg p-5 rounded-5 bg-light border-0">
+    <h2 class="mb-4 text-center fw-bold text-primary">📝 Book Your Stay</h2>
+    <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
+      <div class="row g-4">
+        <!-- Name -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Full Name</label>
+          <input type="text" class="form-control form-control-lg rounded-4 shadow-sm" formControlName="fullName" placeholder="Enter your name" />
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Email Address</label>
+          <input type="email" class="form-control form-control-lg rounded-4 shadow-sm" formControlName="email" placeholder="name@example.com" />
+        </div>
+
+        <!-- Phone -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Phone Number</label>
+          <input type="tel" class="form-control form-control-lg rounded-4 shadow-sm" formControlName="phone" placeholder="9876543210" />
+        </div>
+
+        <!-- Room Type -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Room Type</label>
+          <select class="form-select form-select-lg rounded-4 shadow-sm" formControlName="roomType">
+            <option disabled selected value="">Select Room Type</option>
+            <option>Deluxe</option>
+            <option>Super Deluxe</option>
+            <option>Executive</option>
+          </select>
+        </div>
+
+        <!-- Check-in -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Check-In Date</label>
+          <input type="date" class="form-control form-control-lg rounded-4 shadow-sm" formControlName="checkIn" />
+        </div>
+
+        <!-- Check-out -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Check-Out Date</label>
+          <input type="date" class="form-control form-control-lg rounded-4 shadow-sm" formControlName="checkOut" />
+        </div>
+
+        <!-- Guests -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">No. of Guests</label>
+          <input type="number" class="form-control form-control-lg rounded-4 shadow-sm" formControlName="guests" />
+        </div>
+
+        <!-- Special Requests -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Special Requests</label>
+          <textarea class="form-control form-control-lg rounded-4 shadow-sm" rows="2" formControlName="specialRequest" placeholder="Any preferences?"></textarea>
+        </div>
+
+        <!-- ID Proof Upload -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Upload ID Proof</label>
+          <input type="file" class="form-control form-control-lg rounded-4 shadow-sm" (change)="onIdUpload($event)" />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-12 text-center pt-4">
+          <button type="submit" class="btn btn-lg px-5 py-2 rounded-pill shadow-lg text-white bg-danger submit-btn">
+            🚀 Send Booking Request
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

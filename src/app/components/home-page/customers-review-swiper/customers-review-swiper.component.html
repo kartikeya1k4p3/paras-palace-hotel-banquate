@@ -1,0 +1,78 @@
+<div class=" py-5" style="background-color: #f8f9fa;">
+<div class="text-center w-100">
+
+  <h2 class="text-center mb-5 fw-bold heading-gradient">
+    What Our Customers Say
+  </h2>
+</div>
+
+
+  <div id="customerReviewCarousel" class="carousel slide container" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div
+        class="carousel-item"
+        *ngFor="let group of groupedReviews; let i = index"
+        [class.active]="i === 0"
+      >
+        <div class="row justify-content-center gx-4">
+          <ng-container *ngFor="let review of group; let last = last;">
+            <div
+              [ngClass]="{
+                'col-lg-4 col-md-6 mb-4': true,
+                'offset-lg-2': group.length === 1,
+                'offset-lg-1': group.length === 2 && last
+              }"
+            >
+              <div class="card h-100 border-0 shadow-sm review-card rounded-4">
+                <div class="card-body d-flex flex-column p-4">
+                  <h5 class="card-title fw-bold text-dark">{{ review?.name }}</h5>
+                  <p class="card-text text-muted fst-italic flex-grow-1 mt-2">
+                    “{{ review?.comment }}”
+                  </p>
+
+                  <ul class="list-unstyled ps-3 mb-3">
+                    <li *ngFor="let point of review.points">
+                      <i class="bi bi-check-circle-fill text-success me-2"></i>{{ point }}
+                    </li>
+                  </ul>
+
+                  <div class="text-warning mt-auto">
+                    <ng-container *ngFor="let star of [1, 2, 3, 4, 5]; let idx = index">
+                      <i
+                        class="bi fs-5"
+                        [ngClass]="{
+                          'bi-star-fill': idx < review.rating,
+                          'bi-star': idx >= review.rating
+                        }"
+                      ></i>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+    
+        <!-- Carousel Controls -->
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#customerReviewCarousel"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#customerReviewCarousel"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+  </div>
+</div>

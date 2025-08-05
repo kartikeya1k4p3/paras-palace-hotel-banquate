@@ -1,0 +1,55 @@
+<div class="container py-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold display-6 text-white px-3 py-2 rounded-3 d-inline-block shadow animate__animated animate__fadeInDown"
+        style="background: linear-gradient(135deg, #6a11cb, #2575fc);">
+      📅 Upcoming Event Bookings - Paras Palace Hotel & Banquate
+    </h2>
+    <p class="text-muted fs-5 mt-2">Explore all scheduled events and booking statuses</p>
+  </div>
+
+  <div class="table-responsive shadow rounded-4 overflow-hidden">
+    <table class="table table-hover table-bordered bg-white text-center mb-0">
+      <thead class="table-primary">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Event Date</th>
+          <th>Event Day</th>
+          <th>Status</th>
+          <th>Amount (₹)</th>
+          <th>Address</th>
+          <th>Aadhaar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of bookings; let i = index" class="align-middle">
+          <td>{{ i + 1 }}</td>
+          <td class="fw-semibold text-primary">{{ booking.name }}</td>
+          <td>{{ booking.eventDate | date: 'dd-MM-YYYY' }}</td>
+          <td class="fw-medium">{{ booking.eventDay }}</td>
+          <td>
+            <span class="badge rounded-pill px-3 py-2 fs-6"
+              [ngClass]="{
+                'bg-success': booking.bookingStatus === 'Confirmed',
+                'bg-warning text-dark': booking.bookingStatus === 'Pending',
+                'bg-danger': booking.bookingStatus === 'Cancelled'
+              }">
+              {{ booking.bookingStatus }}
+            </span>
+          </td>
+          <td class="fw-bold text-success">₹{{ booking.bookingAmount }}</td>
+          <td>{{ booking.address }}</td>
+          <td>
+            <!-- <img [src]="booking.adhaarCardImg" alt="Aadhaar" class="img-thumbnail border border-2 border-primary"> -->
+             <span [class]="
+             booking?.adhaarCardImg ? 'text-success fw-bold' : 'text-danger fw-bold'
+          ">
+              {{ booking?.adhaarCardImg ? 'Submitted' : 'Not Submitted' }}
+               </span>
+             
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

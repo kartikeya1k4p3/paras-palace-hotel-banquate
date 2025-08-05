@@ -1,0 +1,36 @@
+table {
+  border-collapse: collapse;
+
+  th, td {
+    vertical-align: middle;
+    font-size: 0.95rem;
+    padding: 0.75rem;
+  }
+
+  thead th {
+    font-weight: 600;
+    font-size: 1rem;
+    background-color: #e3f2fd;
+    color: #0d47a1;
+  }
+
+  tbody tr {
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #f1f9ff;
+    }
+  }
+}
+
+.img-thumbnail {
+  height: 60px;
+  width: auto;
+  border-radius: 0.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}

@@ -1,0 +1,63 @@
+// Inputs
+input.form-control,
+textarea.form-control {
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  transition: 0.3s ease-in-out;
+  border: 1px solid #ced4da;
+
+  &:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  }
+}
+
+// Gradient Button
+.btn-gradient {
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  color: #fff;
+  border: none;
+  transition: 0.3s ease-in-out;
+
+  &:hover {
+    background: linear-gradient(to right, #2575fc, #6a11cb);
+    transform: scale(1.02);
+  }
+}
+
+// Gradient Heading Text
+.text-gradient {
+  background: linear-gradient(to right, #0d6efd, #6610f2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+// Hover Cards
+.contact-box,
+.form-box {
+  transition: 0.3s ease-in-out;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.12);
+  }
+}
+
+// Google Map
+.map-responsive {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.map-responsive iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

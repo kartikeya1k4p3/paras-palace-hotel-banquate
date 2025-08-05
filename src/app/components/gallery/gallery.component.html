@@ -1,0 +1,63 @@
+<div class="container py-5">
+  <div class="w-100 text-center">
+    <h2 class="fw-bold  text-center display-5 text-white rounded-4 py-3 px-4 d-inline-block shadow animate__animated animate__fadeInDown"
+        style="background: linear-gradient(135deg, #6a11cb, #2575fc);">📸 Paras Palace Hotel & Banquate - Gallery</h2>
+  </div>
+    
+
+  <!-- HOTEL GALLERY SECTION -->
+  <section class="mb-5 pb-4 border-bottom">
+    <h3 class="text-center fw-bold mb-4 text-success display-6">🏨 Hotel Highlights</h3>
+
+    <div class="mb-4 text-center">
+      <h4 class="fw-bold text-secondary">Hotel Rooms</h4>
+      <p class="lead text-muted">{{ hotelRoomsDescription }}</p>
+    </div>
+
+    <ng-container *ngFor="let section of hotelGallerySections">
+      <div class="mb-5">
+        <h5 class="mb-3 fw-semibold text-secondary border-start border-4 ps-3 border-success">
+          {{ section.title }}
+        </h5>
+        <div class="row g-4">
+          <div class="col-md-4" *ngFor="let item of galleryData[1][section.key]">
+            <div class="card gallery-card h-100 shadow-sm border-0 rounded-4 bg-white">
+              <img *ngIf="section.type === 'image'" [src]="item" class="card-img-top object-fit-cover"
+                alt="{{ section.title }}" style="height: 250px;">
+              <video *ngIf="section.type === 'video'" controls [src]="item" class="w-100 rounded-top-4"
+                style="height: 250px;"></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </section>
+
+  <!-- BANQUATE GALLERY SECTION -->
+  <section class="pt-4">
+    <h3 class="text-center fw-bold mb-4 text-danger display-6">🎉 Banquate Moments</h3>
+
+    <div class="mb-4 text-center">
+      <h4 class="fw-bold text-secondary">Banquate</h4>
+      <p class="lead text-muted">{{ banquateDescription }}</p>
+    </div>
+
+    <ng-container *ngFor="let section of banquateGallerySections">
+      <div class="mb-5">
+        <h5 class="mb-3 fw-semibold text-secondary border-start border-4 ps-3 border-danger">
+          {{ section.title }}
+        </h5>
+        <div class="row g-4">
+          <div class="col-md-4" *ngFor="let item of galleryData[0][section.key]">
+            <div class="card gallery-card h-100 shadow-sm border-0 rounded-4 bg-light">
+              <img *ngIf="section.type === 'image'" [src]="item" class="card-img-top object-fit-cover"
+                alt="{{ section.title }}" style="height: 250px;">
+              <video *ngIf="section.type === 'video'" controls [src]="item" class="w-100 rounded-top-4"
+                style="height: 250px;"></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </section>
+</div>

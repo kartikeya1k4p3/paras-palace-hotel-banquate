@@ -1,0 +1,24 @@
+.card {
+  border: none;
+  background: #fff;
+  border-radius: 2rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+label {
+  font-weight: 500;
+}
+
+.submit-btn {
+  transition: all 0.3s ease-in-out;
+}
+
+.submit-btn:hover {
+  background-color: #c82333 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}

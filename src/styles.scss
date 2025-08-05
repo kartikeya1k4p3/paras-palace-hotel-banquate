@@ -1,0 +1,16 @@
+/* You can add global styles to this file, and also import other style files */
+.text-gradient {
+  background: linear-gradient(to right, #f7971e, #ffd200);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-warning:hover {
+  background-color: #e69500;
+  color: white;
+}
+    
